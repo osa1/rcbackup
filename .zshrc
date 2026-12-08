@@ -179,11 +179,11 @@ function _llvm_cmake_precmd() {
 
   # Re-parse only when the cache file changed.
   if [[ ${_llvm_cmake_mtimes[$cache]} != $mtime[1] ]]; then
-    local -a lines=(${(M)${(f)"$(<$cache)"}:#(LLVM_ENABLE_PROJECTS|LLVM_TARGETS_TO_BUILD|CMAKE_BUILD_TYPE|BUILD_SHARED_LIBS):*})
+    local -a lines=(${(M)${(f)"$(<$cache)"}:#(LLVM_ENABLE_PROJECTS|LLVM_TARGETS_TO_BUILD|LLVM_ENABLE_ASSERTIONS|CMAKE_BUILD_TYPE|BUILD_SHARED_LIBS):*})
     local -A v
     local l
     for l in $lines; do v[${l%%:*}]=${l#*=}; done
-    _llvm_cmake_lines[$cache]="${v[CMAKE_BUILD_TYPE]:-?} | shared=${v[BUILD_SHARED_LIBS]:-OFF} | targets=${v[LLVM_TARGETS_TO_BUILD]:-?} | projects=${v[LLVM_ENABLE_PROJECTS]:--}"
+    _llvm_cmake_lines[$cache]="${v[CMAKE_BUILD_TYPE]:-?} | shared=${v[BUILD_SHARED_LIBS]:-OFF} | asserts=${v[LLVM_ENABLE_ASSERTIONS]:-?} | targets=${v[LLVM_TARGETS_TO_BUILD]:-?} | projects=${v[LLVM_ENABLE_PROJECTS]:--}"
     _llvm_cmake_mtimes[$cache]=$mtime[1]
   fi
   _llvm_cmake_line="%{$fg[yellow]%}${_llvm_cmake_lines[$cache]//\%/%%}%{$reset_color%}"$'\n'
