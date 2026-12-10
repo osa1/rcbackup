@@ -68,8 +68,6 @@ set scrolloff=5               " keep at least 5 lines above/below
 set textwidth=0               " set for each filetype
 "set cursorline
 
-syntax enable
-
 set autoindent
 set expandtab                 " insert spaces instead of tabs
 set smarttab
