@@ -271,14 +271,18 @@ set termguicolors
 " set background=light
 " colorscheme NeoSolarized
 
+" Plain mode: no syntax highlighting except comments and doc comments.
+let g:dracula_plain = 1
 packadd! dracula-vim
 colorscheme dracula
-hi! link Type DraculaCyan
-hi! link Delimiter DraculaComment
 hi! link VertSplit DraculaComment
-hi! link Function DraculaFg
-hi! link rustModPath DraculaFg
 hi! link SpecialComment DraculaCommentBold
+if !g:dracula_plain
+    hi! link Type DraculaCyan
+    hi! link Delimiter DraculaComment
+    hi! link Function DraculaFg
+    hi! link rustModPath DraculaFg
+endif
 
 " let s:theme = 0
 " function! ToggleTheme()

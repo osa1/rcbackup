@@ -110,6 +110,12 @@ Include inverse attributes in highlighting >
 Include background fill colors >
    let g:dracula_colorterm = 1
 
+* *g:dracula_plain*
+Plain mode: highlight all code as normal text, except comments and
+documentation (doc comments, shown as bold comments). UI colors, diffs and
+diagnostics are not affected. Set before loading the colorscheme. >
+   let g:dracula_plain = 0
+
 ==============================================================================
 CUSTOMIZATION                                            *dracula-customization*
 

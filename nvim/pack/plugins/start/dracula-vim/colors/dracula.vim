@@ -105,6 +105,12 @@ if !exists('g:dracula_high_contrast_diff')
   let g:dracula_high_contrast_diff = 0
 endif
 
+" Plain mode: all code looks like normal text, except comments and
+" documentation (doc comments). UI colors, diffs and diagnostics are kept.
+if !exists('g:dracula_plain')
+  let g:dracula_plain = 0
+endif
+
 "}}}2
 " Script Helpers: {{{2
 
@@ -306,7 +312,7 @@ if has('nvim')
   hi! link WinSeparator DraculaWinSeparator
   hi! link NormalFloat Pmenu
 
-  if has('nvim-0.9')
+  if has('nvim-0.9') && !g:dracula_plain
     hi! link  @lsp.type.class DraculaCyan
     hi! link  @lsp.type.decorator DraculaGreen
     hi! link  @lsp.type.enum DraculaCyan
@@ -329,13 +335,58 @@ endif
 
 hi! link Comment DraculaComment
 hi! link Underlined DraculaFgUnderline
-hi! link Todo DraculaTodo
 
 hi! link Error DraculaError
 hi! link SpellBad DraculaErrorLine
 hi! link SpellLocal DraculaWarnLine
 hi! link SpellCap DraculaInfoLine
 hi! link SpellRare DraculaInfoLine
+
+if g:dracula_plain
+" Plain: {{{2
+" Doc comments are bold comments, everything else is normal text.
+hi! link SpecialComment DraculaCommentBold
+hi! link Todo Comment
+hi! link Title DraculaFgBold
+
+hi! link Constant DraculaFg
+hi! link String DraculaFg
+hi! link Character DraculaFg
+hi! link Number DraculaFg
+hi! link Boolean DraculaFg
+hi! link Float DraculaFg
+
+hi! link Identifier DraculaFg
+hi! link Function DraculaFg
+
+hi! link Statement DraculaFg
+hi! link Conditional DraculaFg
+hi! link Repeat DraculaFg
+hi! link Label DraculaFg
+hi! link Operator DraculaFg
+hi! link Keyword DraculaFg
+hi! link Exception DraculaFg
+
+hi! link PreProc DraculaFg
+hi! link Include DraculaFg
+hi! link Define DraculaFg
+hi! link Macro DraculaFg
+hi! link PreCondit DraculaFg
+hi! link StorageClass DraculaFg
+hi! link Structure DraculaFg
+hi! link Typedef DraculaFg
+
+hi! link Type DraculaFg
+
+hi! link Delimiter DraculaFg
+
+hi! link Special DraculaFg
+hi! link SpecialChar DraculaFg
+hi! link Tag DraculaFg
+hi! link Debug DraculaFg
+" }}}2
+else
+hi! link Todo DraculaTodo
 
 hi! link Constant DraculaPurple
 hi! link String DraculaYellow
@@ -375,10 +426,25 @@ hi! link helpHyperTextJump DraculaLink
 hi! link helpCommand DraculaPurple
 hi! link helpExample DraculaGreen
 hi! link helpBacktick Special
+endif
 
 " }}}
 
 " Languages: {{{
+
+" Git Commit: {{{
+" Kept in plain mode: these show what changed rather than syntax.
+" The following two are misnomers. Colors are correct.
+hi! link diffFile    DraculaGreen
+hi! link diffNewFile DraculaRed
+
+hi! link diffAdded   DraculaGreen
+hi! link diffLine    DraculaCyanItalic
+hi! link diffRemoved DraculaRed
+" }}}
+
+" The rest are only for syntax highlighting, which plain mode doesn't do.
+if !g:dracula_plain
 
 " CSS: {{{
 hi! link cssAttrComma         Delimiter
@@ -392,16 +458,6 @@ hi! link cssPseudoClass       DraculaPink
 hi! link cssPseudoClassId     DraculaGreenItalic
 hi! link cssUnitDecorators    DraculaPink
 hi! link cssVendor            DraculaGreenItalic
-" }}}
-
-" Git Commit: {{{
-" The following two are misnomers. Colors are correct.
-hi! link diffFile    DraculaGreen
-hi! link diffNewFile DraculaRed
-
-hi! link diffAdded   DraculaGreen
-hi! link diffLine    DraculaCyanItalic
-hi! link diffRemoved DraculaRed
 " }}}
 
 " HTML: {{{
@@ -762,6 +818,8 @@ hi! link yamlNodeTag         DraculaPink
 hi! link yamlPlainScalar     DraculaYellow
 " }}}
 
+endif " !g:dracula_plain
+
 " }}}
 
 " Plugins: {{{
@@ -820,6 +878,19 @@ if has('nvim')
   " specification.
   " https://github.com/nvim-treesitter/nvim-treesitter/blob/master/plugin/nvim-treesitter.vim
 
+  if g:dracula_plain
+    " Most of Neovim's default @ groups link to the standard syntax groups,
+    " which are already plain. These are the exceptions.
+    hi! link @variable DraculaFg
+    hi! link @comment.error Comment
+    hi! link @comment.warning Comment
+    hi! link @comment.note Comment
+    hi! link @comment.documentation SpecialComment
+    hi! link @string.documentation SpecialComment
+    hi! link @lsp.typemod.comment.documentation SpecialComment
+  endif
+
+  if !g:dracula_plain
   " deprecated TS* highlight groups
   " see https://github.com/nvim-treesitter/nvim-treesitter/pull/3656
   " # Misc
@@ -945,6 +1016,7 @@ if has('nvim')
     " which in turn links to Identifer (white).
     hi! link @tag.attribute DraculaGreenItalic
   endif
+  endif " !g:dracula_plain
   " }}}
 
   " hrsh7th/nvim-cmp {{{
