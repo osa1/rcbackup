@@ -12,7 +12,6 @@ input "type:keyboard" {
 set $mod Mod4
 
 exec --no-startup-id wlsunset -l 51.5 -L 0.1
-exec --no-startup-id swaybg -i $HOME/Pictures/wallpaper.png
 
 seat * xcursor_theme Adwaita 36
 
@@ -171,3 +170,6 @@ bindsym $mod+o exec --no-startup-id rofi -show filebrowser
 for_window [class="^.*"] border pixel 1
 
 include /etc/sway/config.d/*
+
+# Must come after the include above, which sets the default Sway wallpaper.
+output * bg $HOME/Pictures/wallpaper.png fill
