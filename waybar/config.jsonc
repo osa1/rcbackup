@@ -1,0 +1,73 @@
+// Waybar config: the same blocks as ~/.i3status.conf, plus a tray.
+// Sway starts Waybar through `swaybar_command waybar` in its bar block.
+// With "ipc" on, Waybar follows that block's `mode hide` and `modifier Mod4`.
+{
+    "ipc": true,
+    "position": "bottom",
+
+    "modules-left": ["sway/workspaces", "sway/mode"],
+    "modules-right": [
+        "network", "bluetooth",
+        "battery", "power-profiles-daemon",
+        "backlight", "pulseaudio",
+        "clock", "tray"
+    ],
+
+    "network": {
+        "interface": "wlp*",
+        "format-wifi": "W: {essid} ({signalStrength}%) {ipaddr}",
+        "format-disconnected": "W: down",
+        "tooltip": false
+    },
+
+    // Click opens Blueman. Hovering lists connected devices.
+    "bluetooth": {
+        "format-on": "BT: on",
+        "format-off": "BT: off",
+        "format-disabled": "BT: off",
+        "format-connected": "BT: {device_alias}",
+        "format-no-controller": "",
+        "tooltip-format": "Bluetooth {status}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "blueman-manager"
+    },
+
+    "battery": {
+        "bat": "BAT0",
+        "format": "BAT {capacity}% {time}",
+        "format-charging": "CHR {capacity}% {time}",
+        "format-plugged": "AC {capacity}%",
+        "format-full": "FULL {capacity}%",
+        "format-time": "{H}:{m}",
+        "states": { "critical": 10 },
+        "tooltip": false
+    },
+
+    // Left click: next profile. Right click: previous profile.
+    "power-profiles-daemon": {
+        "format": "Pwr: {profile}",
+        "tooltip": false
+    },
+
+    // Scroll to change brightness, 1% per step like the brightness keys.
+    "backlight": {
+        "format": "Bri: {percent}%",
+        "tooltip": false
+    },
+
+    "pulseaudio": {
+        "format": "Vol: {volume}%",
+        "format-muted": "Vol: muted",
+        "tooltip": false
+    },
+
+    "clock": {
+        "format": "{:%d/%m/%y %H:%M}",
+        "tooltip": false
+    },
+
+    "tray": {
+        "spacing": 8
+    }
+}

@@ -1,0 +1,76 @@
+/* Colours follow swaybar's defaults; state colours come from ~/.i3status.conf. */
+
+* {
+    font-family: "JetBrains Mono";
+    font-weight: 500;
+    font-size: 15pt;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: #000000;
+    color: #ffffff;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    color: #888888;
+    background: #222222;
+    background-image: none;
+    border: 1px solid #333333;
+}
+
+#workspaces button:hover {
+    background: #333333;
+}
+
+#workspaces button.focused {
+    color: #ffffff;
+    background: #285577;
+    border-color: #4c7899;
+}
+
+#workspaces button.urgent {
+    color: #ffffff;
+    background: #900000;
+    border-color: #2f343a;
+}
+
+#mode {
+    padding: 0 6px;
+    background: #900000;
+}
+
+#network,
+#bluetooth,
+#battery,
+#power-profiles-daemon,
+#backlight,
+#pulseaudio,
+#clock,
+#tray {
+    padding: 0 8px;
+    border-left: 1px solid #666666;
+}
+
+#network {
+    color: #2267a5;
+}
+
+#network.disconnected,
+#battery.critical:not(.charging) {
+    color: #be2422;
+}
+
+#bluetooth.off,
+#bluetooth.disabled {
+    color: #888888;
+}
+
+#pulseaudio.muted {
+    color: #8c7f22;
+}
