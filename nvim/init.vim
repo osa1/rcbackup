@@ -562,3 +562,17 @@ nmap <leader>m <Plug>MarkSet
 nmap <leader>c <Plug>MarkAllClear
 nmap <leader>* <Plug>MarkSearchCurrentNext
 nmap <leader>? <Plug>MarkSearchCurrentPrev
+
+lua <<EOF
+vim.g.lean_config = {
+    mappings = true,
+    -- Sign shown next to successful proofs, the default is an emoji
+    goal_markers = { accomplished = '✓' },
+}
+EOF
+
+" Highlight for the infoview element under the cursor. The default links to
+" DiffChange, which in dracula is orange text. Changed terms in goals have an
+" orange background (DiffText), so they became unreadable under the cursor.
+" Only underline, to keep the colors of the text underneath.
+hi widgetElementHighlight gui=underline cterm=underline

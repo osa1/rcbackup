@@ -52,3 +52,6 @@
 [submodule "nvim/pack/plugins/start/vim-mark"]
 	path = nvim/pack/plugins/start/vim-mark
 	url = https://github.com/inkarkat/vim-mark.git
+[submodule "nvim/pack/plugins/start/lean.nvim"]
+	path = nvim/pack/plugins/start/lean.nvim
+	url = https://github.com/Julian/lean.nvim
