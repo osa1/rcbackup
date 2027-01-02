@@ -569,6 +569,12 @@ vim.g.lean_config = {
     -- Sign shown next to successful proofs, the default is an emoji
     goal_markers = { accomplished = '✓' },
 }
+
+-- Expand Lean's unicode abbreviations (\forall, \iff, ...) in prose files too.
+-- Not enabled in code, as it breaks escapes: "\t" becomes "▸". Don't add
+-- patterns that match .lean files: those already have it, and enabling it twice
+-- breaks typing a literal backslash with "\\".
+require('lean.abbreviations').enable({ '*.md', '*.txt', 'COMMIT_EDITMSG' })
 EOF
 
 " Highlight for the infoview element under the cursor. The default links to
